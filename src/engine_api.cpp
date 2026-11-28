@@ -3,7 +3,7 @@
 
 #include <cstring>
 
-static enginefuncs_t meta_engfuncs = {};
+enginefuncs_t meta_engfuncs = {};
 
 C_DLLEXPORT int GetEngineFunctions(enginefuncs_t* pengfuncsFromEngine, int* interfaceVersion)
 {
