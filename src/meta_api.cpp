@@ -32,7 +32,7 @@ plugin_info_t Plugin_info = {
     "https://github.com/metamod-svencoop/assqlite", // url
     "ASSQLITE",                                     // logtag
     PT_ANYTIME,                                     // loadable
-    PT_NEVER,                                       // unloadable
+    PT_STARTUP,                                     // unloadable
 };
 
 meta_globals_t*  gpMetaGlobals;

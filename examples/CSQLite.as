@@ -9,15 +9,15 @@ void PluginInit()
     pSQL.Exec("CREATE TABLE IF NOT EXISTS items (id INTEGER PRIMARY KEY, name TEXT);", err);
     pSQL.Exec("INSERT INTO items (name) VALUES ('crowbar');", err);
 
-    CSQLGrid@ grid = null;
-    if (pSQL.Exec("SELECT id, name FROM items;", grid, err) == SQLITE_OK && grid !is null)
+    CSQLGrid@ sqlGrid = null;
+    if (pSQL.Exec("SELECT id, name FROM items;", sqlGrid, err) == SQLITE_OK && sqlGrid !is null)
     {
-        for (uint r = 1; r < grid.Rows(); ++r)
+        for (uint r = 1; r < sqlGrid.Rows(); ++r)
         {
             string name;
-            grid[r, 1].Get(name);
-            array<uint8>@ bytes = grid[r, 1].GetBlob();
-            g_Log.PrintF("row %u: id=%d name=%s bytes=%u\n", r, grid[r, 0].GetInt(), name, bytes !is null ? bytes.length() : 0);
+            sqlGrid[r, 1].Get(name);
+            array<uint8>@ bytes = sqlGrid[r, 1].GetBlob();
+            g_Log.PrintF("row %u: id=%d name=%s bytes=%u\n", r, sqlGrid[r, 0].GetInt(), name, bytes !is null ? bytes.length() : 0);
         }
     }
 
